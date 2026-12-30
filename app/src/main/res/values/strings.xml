@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">密码保险箱</string>
+    <string name="app_subtitle">本地加密 · 安全存储</string>
+    <string name="forgot_master_warning">忘记主密码后无法找回，请务必牢记</string>
+    <string name="privacy_notice">所有数据仅保存在本机，不会上传网络</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Android 12+ 系统启动窗口也使用深空蓝，避免冷启动白闪 -->
+    <style name="Theme.PasswordVault" parent="android:Theme.Material.NoActionBar">
+        <item name="android:statusBarColor">@color/space_900</item>
+        <item name="android:navigationBarColor">@color/space_900</item>
+        <item name="android:windowBackground">@color/space_900</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowSplashScreenBackground">@color/space_900</item>
+    </style>
+</resources>

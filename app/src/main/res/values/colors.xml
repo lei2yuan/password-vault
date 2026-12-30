@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="space_900">#FF070B1E</color>
+    <color name="space_800">#FF0B1026</color>
+    <color name="space_700">#FF121A3A</color>
+    <color name="cyan_400">#FF4CC9F0</color>
+    <color name="surface_light">#FFF4F7FF</color>
+</resources>
