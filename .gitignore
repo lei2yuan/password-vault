@@ -15,3 +15,5 @@ local.properties
 /.workbuddy
 *.apk
 *.aab
+# 仅保留根目录 apk/ 下用于分发的安装包
+!apk/*.apk
