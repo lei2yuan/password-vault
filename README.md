@@ -1,26 +1,45 @@
-# 密码记录小工具 · Password Vault
+# 密码保险箱 · Password Vault（密码记录小工具）
 
 一款面向 Android 的**纯本地、离线加密**密码管理器。所有账号密码均使用主密码派生的密钥做字段级 AES-256-GCM 加密后存入本机 Room 数据库，不联网、不上传、无服务器依赖。
 
 ---
 
-## 📥 下载安装（APK 直接下载）
+## 📥 下载安装（正式版 APK）
 
-> **最新安装包就在本仓库的 [`apk/password-vault-debug.apk`](apk/password-vault-debug.apk)**，点下面的按钮即可下载到手机。
+> **最新版本就在本仓库的 [`apk/PasswordVault-v1.0.0-release.apk`](apk/PasswordVault-v1.0.0-release.apk)**，点下面的按钮即可下载到手机。
 
-[![⬇️ 下载 Android 安装包（APK）](https://img.shields.io/badge/%E2%AC%87%EF%B8%8F%20%E4%B8%8B%E8%BD%BD%20APK%20%E5%AE%89%E8%A3%85%E5%8C%85-22.2%20MB-00C2FF?style=for-the-badge&logo=android&logoColor=white)](https://raw.githubusercontent.com/lei2yuan/password-vault/main/apk/password-vault-debug.apk)
+[![⬇️ 下载密码保险箱 v1.0.0（APK）](https://img.shields.io/badge/%E2%AC%87%EF%B8%8F%20%E4%B8%8B%E8%BD%BD%20%E5%AF%86%E7%A0%81%E4%BF%9D%E9%99%A9%E7%AE%B1%20v1.0.0-2.4%20MB-00C2FF?style=for-the-badge&logo=android&logoColor=white)](https://raw.githubusercontent.com/lei2yuan/password-vault/main/apk/PasswordVault-v1.0.0-release.apk)
 
 | 项目 | 信息 |
 |---|---|
-| 文件名 | `password-vault-debug.apk` |
-| 版本类型 | Debug 构建（可直接安装使用，无签名发布版限制） |
+| 文件名 | `PasswordVault-v1.0.0-release.apk`（应用显示名：**密码保险箱**） |
+| 版本类型 | **正式 Release 签名版**（已开启代码混淆与资源压缩，非 Debug 调试包） |
 | 最低系统 | Android 8.0（API 26）及以上 |
-| 大小 | 22,206,122 字节（约 21.2 MiB） |
-| SHA-256 | `6dbbd3488221c473f7a751ea4c4a04db47e8187e0f0be62b52bd5b32d1c9fc51` |
-| 下载直链 | https://raw.githubusercontent.com/lei2yuan/password-vault/main/apk/password-vault-debug.apk |
-| 文件浏览页 | https://github.com/lei2yuan/password-vault/blob/main/apk/password-vault-debug.apk |
+| 大小 | 2,395,849 字节（约 2.3 MiB） |
+| APK SHA-256 | `4d40da81dbd83ce2401e253251f19bfdaa46bb8c1ef6e214f2deaed72ac096b9` |
+| 签名证书 SHA-256 | `58699dd9a161ff208683997419404cb7a597463d7a80d803ccce51c1e3a2ae8c`（v2 / v3 签名，3072 位 RSA） |
+| 下载直链 | https://raw.githubusercontent.com/lei2yuan/password-vault/main/apk/PasswordVault-v1.0.0-release.apk |
+| 文件浏览页 | https://github.com/lei2yuan/password-vault/blob/main/apk/PasswordVault-v1.0.0-release.apk |
+| 隐私政策 | [PRIVACY.md](PRIVACY.md) |
 
-**手机安装提示**：用手机浏览器打开上方直链即可下载；安装时若提示"未知来源应用"，选择允许即可。覆盖安装**不会清除已有账号数据**。
+### 安装时为什么会弹出「需要授权 / 安装未知应用」？
+
+这是 **Android 系统对非应用商店来源的统一安全管控**，从 Android 8.0 起所有绕过 Play 商店 / 国内应用市场直接安装的 APK 都会要求你先允许当前浏览器或文件管理器「安装未知应用」。它**不代表应用违规或带毒**，而是系统把来源确认的责任交给你。本应用不申请网络权限、不收集任何数据，详情见 [隐私政策](PRIVACY.md)。
+
+降低安装时的风险提醒、做到真正合规发布，可以按以下顺序做：
+
+1. **已完成**：使用自有正式密钥签名（v2/v3 签名，非 Debug 包）、开启混淆与资源压缩、公开 APK 与签名证书 SHA-256 供校验、提供隐私政策；
+2. **分发时**：只从本官方仓库下载并核对上表校验值，不要安装第三方改包；
+3. **彻底消除该提示**：上架 Google Play 或国内应用市场（需要开发者账号、软著/备案、隐私政策页面与平台安全审核），从商店安装即不再弹「未知来源」。
+
+### 从旧版 Debug 包升级（重要）
+
+正式版与早期 Debug 版**签名不同，不能直接覆盖安装**。如果你手机上已装过本仓库早期提供的 Debug 包，请按下面顺序迁移，避免数据丢失：
+
+1. 打开旧版 →「设置 → 备份与导入」→ 导出 `.pvb` **加密备份**并保存到电脑（务必记住备份密码）；
+2. 卸载旧版应用；
+3. 安装本页的正式版 `PasswordVault-v1.0.0-release.apk`；
+4. 打开正式版设置主密码 →「设置 → 备份与导入」→ 选择刚导出的 `.pvb` 文件导入恢复。
 
 ---
 
@@ -29,7 +48,7 @@
 | 分类 | 功能 |
 |---|---|
 | 解锁与锁定 | 主密码解锁、指纹 / 生物识别解锁、后台与空闲自动锁定、自定义锁定时间 |
-| 加密存储 | 主密码 PBKDF2 派生 KEK + Android Keystore 包裹 DEK + 字段级 AES-256-GCM（AAD 绑定条目与字段名） |
+| 加密存储 | 主密码密钥派生（PBKDF2）生成 KEK + Android Keystore 包裹 DEK + 字段级 AES-256-GCM（AAD 绑定条目与字段名） |
 | 账号管理 | 新增 / 查看 / 编辑 / 收藏 / 移至回收站 / 彻底删除 / 回收站定时清理 |
 | 查找 | 首页即时搜索、独立搜索页、分类胶囊筛选（含"未分类"）、按网站/账号/备注/分类匹配 |
 | 密码工具 | 可配置长度与字符类型的随机密码生成器、一键复制账号/密码、剪贴板定时自动清除 |
@@ -39,7 +58,7 @@
 
 ## 🔐 安全设计
 
-- **主密码不落盘**：主密码仅用于 PBKDF2WithHmacSHA256（310,000 次迭代）派生 KEK，验证后即丢弃。
+- **主密码不落盘**：主密码仅用于 PBKDF2-HMAC-SHA256（310,000 次迭代）派生 KEK，验证后即丢弃。
 - **密钥分层**：数据加密密钥（DEK）为 256 位安全随机数，分别由「主密码 KEK」「设备 Keystore」「生物识别 Keystore」三种方式包裹保存； unlock 时才在内存中解包。
 - **字段级加密**：网站名称明文用于列表展示与内存搜索；账号、网址、密码、备注逐字段独立 AES-256-GCM 加密，AAD 绑定 `entryId:fieldName`，防止密文跨字段/跨条目挪移。
 - **生物识别**：基于 Android BiometricPrompt，支持指纹与弱/强生物识别；可以只开启生物识别解锁，也可以与设备 Keystore 配合。
@@ -85,7 +104,7 @@ cd X:
 ./gradlew test assembleDebug
 ```
 
-产物位于 `app/build/outputs/apk/debug/app-debug.apk`。技术栈：Kotlin + Jetpack Compose (Material 3) + MVVM + Room + Hilt + Navigation Compose + DataStore/Flow + BiometricPrompt + kotlinx-serialization。
+产物位于 `app/build/outputs/apk/debug/app-debug.apk`。如需打正式签名包（`./gradlew assembleRelease`），需在本机 `keystore/signing.properties` 中配置自有 JKS 密钥库路径与密码；该文件已加入 `.gitignore`，不会随源码上传，缺失时仍可正常构建 Debug 包。技术栈：Kotlin + Jetpack Compose (Material 3) + MVVM + Room + Hilt + Navigation Compose + DataStore/Flow + BiometricPrompt + kotlinx-serialization。
 
 测试覆盖 8 个测试类、42 个用例（Debug + Release 共 84 项），包含加密、备份编解码、表格导入模板、锁定事件、头像索引与主题色板回归测试。
 
@@ -103,10 +122,11 @@ cd X:
 | [07-验收标准与测试用例.md](07-验收标准与测试用例.md) | 验收用例 |
 | [08-交付说明与后续路线.md](08-交付说明与后续路线.md) | 交付与后续规划 |
 | [09-交付说明与验收指引.md](09-交付说明与验收指引.md) | 真机验收记录与历次修复说明 |
+| [PRIVACY.md](PRIVACY.md) | 隐私政策与数据安全说明 |
 
 ## ⚠️ 已知限制
 
-- 当前分发包为 **Debug 签名**；正式发布前建议改用自有 Release 签名密钥并混淆加固。
+- 当前分发包为**自签名正式版**（v2/v3 签名，非应用商店分发）；正式上架商店仍需完成开发者认证、软著/备案与平台审核，并把包名 `com.example.passwordvault` 改为自有域名反写形式（改包名会更换应用身份，需通过加密备份迁移数据）。
 - 导入导出为**明文表格**时，文件本身不加密，请只在可信设备上操作并及时删除临时文件。
 - 数据仅存本机，卸载应用或未备份即清除数据会导致账号无法恢复。
 - 项目暂未附带开源许可证，仅供个人学习与本地使用。

@@ -17,3 +17,5 @@ local.properties
 *.aab
 # 仅保留根目录 apk/ 下用于分发的安装包
 !apk/*.apk
+# 正式签名密钥与密码（绝不上传，请另行离线备份）
+/keystore/
